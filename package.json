@@ -1,0 +1,13 @@
+{
+  "name": "pixell-river-financial",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @pixell/frontend\" \"npm run dev -w @pixell/backend\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6"
+  }
+}
