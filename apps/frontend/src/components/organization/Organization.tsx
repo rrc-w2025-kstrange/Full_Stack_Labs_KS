@@ -1,9 +1,9 @@
 import type { JSX } from "react";
-import leadershipData from "../../leadership.json";
 import type { Role } from "./Role";
+import { useRoles } from "../../hooks/useRoles";
 
 export function Organization() {
-  const roles: Role[] = leadershipData;
+  const { roles } = useRoles();
 
   return (
     <main id="main-content">
