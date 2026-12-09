@@ -8,6 +8,7 @@
     "dev": "concurrently \"npm run dev -w @pixell/frontend\" \"npm run dev -w @pixell/backend\""
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "concurrently": "^10.0.6"
   }
 }
