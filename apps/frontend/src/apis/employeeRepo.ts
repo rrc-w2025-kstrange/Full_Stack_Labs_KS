@@ -1,35 +1,55 @@
-import { Guid } from "guid-typescript";
-import departmentsData from "../departments.json";
-import type { Department, Employee } from "../components/landing/Employee";
+import type {
+  CreateEmployeeResult,
+  Department
+} from "../components/landing/Employee";
 
-/**
- * For now the "database" is the departments.json file, copied into this
- * variable. It only lives in memory, so it resets when the page reloads.
- */
-let departments: Department[] = departmentsData;
+// The address of the back-end API.
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000";
 
 // Get all departments, each one with its employees inside it
 export async function fetchDepartments(): Promise<Department[]> {
-  return departments;
+  const response = await fetch(`${API_BASE_URL}/api/departments`);
+
+  if (!response.ok) {
+    throw new Error(`API error: ${response.status}`);
+  }
+
+  return (await response.json()) as Department[];
 }
 
-// Add an employee to one department, and return the new employee
+// Ask the back-end to add an employee to one department.
+// The back-end checks the data. If it says no (400), we turn its
+// messages into the same result the form already knows how to show.
 export async function createEmployee(
   departmentId: string,
   firstName: string,
   lastName: string
-): Promise<Employee> {
-  const newEmployee: Employee = {
-    id: Guid.create().toString(),
-    first: firstName,
-    last: lastName,
-  };
+): Promise<CreateEmployeeResult> {
+  const response = await fetch(`${API_BASE_URL}/api/employees`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      first: firstName,
+      last: lastName,
+      departmentId
+    })
+  });
 
-  departments = departments.map((department) =>
-    department.id === departmentId
-      ? { ...department, people: [...department.people, newEmployee] }
-      : department
-  );
+  if (response.status === 400) {
+    const body = await response.json();
+    const fieldErrors = body.details?.fieldErrors ?? {};
 
-  return newEmployee;
+    return {
+      isValid: false,
+      firstNameErrors: fieldErrors.first ?? [],
+      departmentErrors: fieldErrors.departmentId ?? []
+    };
+  }
+
+  if (!response.ok) {
+    throw new Error(`API error: ${response.status}`);
+  }
+
+  return { isValid: true, firstNameErrors: [], departmentErrors: [] };
 }

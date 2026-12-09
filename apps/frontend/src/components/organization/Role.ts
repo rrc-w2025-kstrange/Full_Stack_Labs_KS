@@ -1,6 +1,1 @@
-export interface Role {
-  id: string;
-  first: string;
-  last: string;
-  role: string;
-}
+export type { Role } from "../../../../../shared/types/Role";
