@@ -10,8 +10,8 @@ export interface Department {
   people: Employee[];
 }
 
-export interface CreateEmployeeResult {
-  isValid: boolean;
-  firstNameErrors: string[];
-  departmentErrors: string[];
+export interface CreateEmployeeInput {
+  first: string;
+  last: string;
+  departmentId: string;
 }
