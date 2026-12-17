@@ -4,3 +4,9 @@ export interface Role {
   last: string;
   role: string;
 }
+
+export interface CreateRoleInput {
+  first: string;
+  last: string;
+  role: string;
+}
