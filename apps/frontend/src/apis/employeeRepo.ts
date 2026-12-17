@@ -24,11 +24,15 @@ export async function fetchDepartments(): Promise<Department[]> {
 export async function createEmployee(
   departmentId: string,
   firstName: string,
-  lastName: string
+  lastName: string,
+  token: string
 ): Promise<CreateEmployeeResult> {
   const response = await fetch(`${API_BASE_URL}/api/employees`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
     body: JSON.stringify({
       first: firstName,
       last: lastName,
