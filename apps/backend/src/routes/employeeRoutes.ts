@@ -1,5 +1,7 @@
 import { Router } from "express";
 import { employeeController } from "../controllers/employeeController";
+import { requireAdmin } from "../middleware/requireAdmin";
+import { validateId } from "../validations/idValidation";
 import { requireUser } from "../middleware/requireUser";
 import { validateEmployeeBody } from "../validations/employeeValidation";
 
@@ -13,3 +15,5 @@ employeeRoutes.post(
   validateEmployeeBody,
   employeeController.add
 );
+
+employeeRoutes.delete("/employees/:id", requireAdmin, validateId, employeeController.remove);

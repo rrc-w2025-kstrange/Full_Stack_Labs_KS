@@ -26,5 +26,16 @@ export const employeeController = {
     }
 
     res.status(201).json(employee);
+  },
+
+  async remove(req: Request, res: Response) {
+    const removed = await employeeService.remove(String(req.params.id));
+
+    if (!removed) {
+      res.status(404).json({ error: "Employee not found" });
+      return;
+    }
+
+    res.sendStatus(204);
   }
 };

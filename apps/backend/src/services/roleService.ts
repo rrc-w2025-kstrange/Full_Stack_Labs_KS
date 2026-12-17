@@ -15,5 +15,9 @@ export const roleService = {
     }
 
     return roleRepository.add(input);
+  },
+
+  remove(id: string) {
+    return roleRepository.remove(id);
   }
 };
