@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useAuth } from "@clerk/react";
 import * as EmployeeService from "../services/employeeService";
 import type { Department } from "../components/landing/Employee";
 
@@ -8,6 +9,7 @@ import type { Department } from "../components/landing/Employee";
  * is created, so the page always shows the latest list.
  */
 export function useDepartments() {
+  const { getToken } = useAuth();
   const [departments, setDepartments] = useState<Department[]>([]);
 
   useEffect(() => {
@@ -33,10 +35,17 @@ export function useDepartments() {
     lastName: string,
     departmentId: string
   ) {
+    const token = await getToken();
+
+    if (!token) {
+      throw new Error("You must be logged in.");
+    }
+
     const result = await EmployeeService.createEmployee(
       firstName,
       lastName,
-      departmentId
+      departmentId,
+      token
     );
 
     // get the departments again so the new employee shows up

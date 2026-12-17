@@ -1,4 +1,6 @@
 import type { JSX } from "react";
+import { Show } from "@clerk/react";
+import { LoginPrompt } from "../common/auth/LoginPrompt";
 import type { Department, Employee } from "./Employee";
 import { EmployeeForm } from "./EmployeeForm";
 import { useDepartments } from "../../hooks/useDepartments";
@@ -9,7 +11,14 @@ export function Landing() {
   return (
     <main id="main-content">
       <DepartmentList departments={departments} />
-      <EmployeeForm departments={departments} onAdd={createEmployee} />
+
+      <Show when="signed-in">
+        <EmployeeForm departments={departments} onAdd={createEmployee} />
+      </Show>
+
+      <Show when="signed-out">
+        <LoginPrompt title="Add Employee" />
+      </Show>
     </main>
   );
 }

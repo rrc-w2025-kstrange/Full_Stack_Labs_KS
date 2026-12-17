@@ -1,1 +1,4 @@
-export type { Role } from "../../../../shared/types/Role";
+export type {
+  Role,
+  CreateRoleInput
+} from "../../../../shared/types/Role";

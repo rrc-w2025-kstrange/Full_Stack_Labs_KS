@@ -15,11 +15,13 @@ export async function fetchDepartments(): Promise<Department[]> {
 export async function createEmployee(
   firstName: string,
   lastName: string,
-  departmentId: string
+  departmentId: string,
+  token: string
 ): Promise<CreateEmployeeResult> {
   return EmployeeRepo.createEmployee(
     departmentId,
     firstName.trim(),
-    lastName.trim()
+    lastName.trim(),
+    token
   );
 }

@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import { clerkMiddleware } from "@clerk/express";
 import type { Request, Response, NextFunction } from "express";
 
 import { employeeRoutes } from "./routes/employeeRoutes";
@@ -16,6 +17,12 @@ if (!frontendUrl) {
 
 // Only the front-end's address is allowed to call this API from a browser.
 app.use(cors({ origin: frontendUrl }));
+app.use(
+  clerkMiddleware({
+    authorizedParties: [frontendUrl],
+  })
+);
+
 app.use(express.json());
 
 app.use("/api", employeeRoutes);
