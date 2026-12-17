@@ -8,7 +8,7 @@ const createEmployeeSchema = z
       .trim()
       .min(3, "First name must be at least 3 characters."),
     last: z.string().trim(),
-    departmentId: z.string().min(1, "Please select a department.")
+    departmentId: z.string().regex(/^[1-9]\d{0,8}$/, "Please select a department.")
   })
   .strict();
 

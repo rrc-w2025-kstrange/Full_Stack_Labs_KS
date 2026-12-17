@@ -1,12 +1,18 @@
-import rolesData from "../data/roles.json";
+import { prisma } from "../db/prisma";
 import type { Role } from "../types/Role";
-
-// Temporary "database": the JSON file copied into a variable.
-const roles: Role[] = rolesData;
 
 export const roleRepository = {
   // Get all roles.
   async getAll(): Promise<Role[]> {
-    return roles;
+    const roles = await prisma.role.findMany({
+      orderBy: { id: "asc" }
+    });
+
+    return roles.map((row) => ({
+      id: String(row.id),
+      first: row.firstName,
+      last: row.lastName,
+      role: row.title
+    }));
   }
 };
