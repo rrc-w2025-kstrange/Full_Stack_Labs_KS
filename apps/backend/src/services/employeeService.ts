@@ -17,5 +17,9 @@ export const employeeService = {
     }
 
     return employeeRepository.addEmployee(input);
+  },
+
+  remove(id: string) {
+    return employeeRepository.remove(id);
   }
 };

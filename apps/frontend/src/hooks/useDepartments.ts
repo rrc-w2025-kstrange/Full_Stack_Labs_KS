@@ -11,6 +11,7 @@ import type { Department } from "../components/landing/Employee";
 export function useDepartments() {
   const { getToken } = useAuth();
   const [departments, setDepartments] = useState<Department[]>([]);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let ignore = false;
@@ -57,5 +58,21 @@ export function useDepartments() {
     return result;
   }
 
-  return { departments, createEmployee };
+  async function removeEmployee(id: string) {
+    try {
+      const token = await getToken();
+
+      if (!token) {
+        throw new Error("You must be logged in.");
+      }
+
+      await EmployeeService.deleteEmployee(id, token);
+      setDepartments(await EmployeeService.fetchDepartments());
+      setError("");
+    } catch {
+      setError("Unable to delete employee.");
+    }
+  }
+
+  return { departments, createEmployee, removeEmployee, error };
 }

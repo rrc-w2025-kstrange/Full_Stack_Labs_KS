@@ -10,6 +10,7 @@ import type { Role, CreateRoleInput } from "../components/organization/Role";
 export function useRoles() {
   const { getToken } = useAuth();
   const [roles, setRoles] = useState<Role[]>([]);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let ignore = false;
@@ -46,5 +47,21 @@ export function useRoles() {
     return result;
   }
 
-  return { roles, createRole };
+  async function removeRole(id: string) {
+    try {
+      const token = await getToken();
+
+      if (!token) {
+        throw new Error("You must be logged in.");
+      }
+
+      await RoleService.deleteRole(id, token);
+      setRoles(await RoleService.fetchRoles());
+      setError("");
+    } catch {
+      setError("Unable to delete role.");
+    }
+  }
+
+  return { roles, createRole, removeRole, error };
 }

@@ -49,5 +49,14 @@ export const roleRepository = {
     });
 
     return toRole(role);
+  },
+
+  // Delete one record. Returns false if it does not exist.
+  async remove(id: string): Promise<boolean> {
+    const result = await prisma.role.deleteMany({
+      where: { id: Number(id) }
+    });
+
+    return result.count > 0;
   }
 };

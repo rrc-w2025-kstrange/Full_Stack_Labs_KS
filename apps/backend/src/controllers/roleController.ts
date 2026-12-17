@@ -24,5 +24,16 @@ export const roleController = {
     }
 
     res.status(201).json(role);
+  },
+
+  async remove(req: Request, res: Response) {
+    const removed = await roleService.remove(String(req.params.id));
+
+    if (!removed) {
+      res.status(404).json({ error: "Role not found" });
+      return;
+    }
+
+    res.sendStatus(204);
   }
 };

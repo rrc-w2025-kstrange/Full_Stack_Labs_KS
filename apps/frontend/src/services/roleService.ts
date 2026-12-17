@@ -21,3 +21,10 @@ export async function createRole(
 ): Promise<CreateRoleResult> {
   return RoleRepo.createRole(input, token);
 }
+
+/**
+ * A request to delete one role.
+ */
+export async function deleteRole(id: string, token: string): Promise<void> {
+  return RoleRepo.deleteRole(id, token);
+}
