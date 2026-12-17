@@ -57,3 +57,16 @@ export async function createEmployee(
 
   return { isValid: true, firstNameErrors: [], departmentErrors: [] };
 }
+
+// Ask the back-end to delete one employee. Only admins are allowed.
+export async function deleteEmployee(id: string, token: string): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}/api/employees/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` }
+  });
+
+  // 404 means it was already deleted, so there is nothing left to do.
+  if (!response.ok && response.status !== 404) {
+    throw new Error(`API error: ${response.status}`);
+  }
+}

@@ -25,3 +25,10 @@ export async function createEmployee(
     token
   );
 }
+
+/**
+ * A request to delete one employee.
+ */
+export async function deleteEmployee(id: string, token: string): Promise<void> {
+  return EmployeeRepo.deleteEmployee(id, token);
+}

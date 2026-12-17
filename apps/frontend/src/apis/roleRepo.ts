@@ -51,3 +51,16 @@ export async function createRole(
 
   return { isValid: true, firstNameErrors: [], roleErrors: [] };
 }
+
+// Ask the back-end to delete one role. Only admins are allowed.
+export async function deleteRole(id: string, token: string): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}/api/roles/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` }
+  });
+
+  // 404 means it was already deleted, so there is nothing left to do.
+  if (!response.ok && response.status !== 404) {
+    throw new Error(`API error: ${response.status}`);
+  }
+}
